@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: calibra-os-backend
+    runtime: docker
+    dockerContext: .
+    dockerfilePath: ./backend/Dockerfile
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: CALIBRA_LIVE_UPSTREAM
+        value: "false"

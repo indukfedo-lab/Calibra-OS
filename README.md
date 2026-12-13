@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CALIBRA OS — Conformal Proportional-Compute & AI-EBIT Control Plane
 
-## Getting Started
+CALIBRA OS is a production monorepo implementing **Pipeline-Aware Conformal Risk Control (PASC)**, **UCCI Isotonic Calibration (PAVA)**, **Exact `Decimal` Context-Cliff Guard** (Haiku 5.5 100K 5x/5.5x cliff & GPT-5.6 272K 2x cliff), **OWASP ASI01–ASI10 Runtime Quarantine**, **Deterministic Verification Gates**, **Dual-Loop Continual Distillation (ACE + Adaption Labs + Held-Out Regression Gate)**, and **SHA-256 Hash-Chained Audit & GitOps OPA/Rego Governance**.
 
-First, run the development server:
+## Monorepo Structure
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```text
+calibra-os/
+├── backend/
+│   ├── app/
+│   │   ├── main.py                # FastAPI Control Plane + OpenAI-compatible /v1/chat/completions proxy
+│   │   └── core/
+│   │       ├── conformal.py       # PASC joint-max quantile, Online ACI/sliding-window, UCCI PAVA, ECE, Bootstrap CI
+│   │       ├── pricing.py         # Exact Decimal pricing & Context-Cliff Guard (Haiku 5.5 / GPT-5.6)
+│   │       ├── cache_router.py    # SAAR + ShadowPrefill KV-Cache Router & OWASP ASI01–ASI10 Guard
+│   │       ├── verifiers.py       # Schema, exact Decimal math, and verbatim span citation gates
+│   │       ├── dual_loop.py       # Fast-Loop ACE Playbook + Slow-Loop Adaption Labs + Held-Out Regression Gate
+│   │       └── governance.py      # SHA-256 Hash-Chained Audit Ledger, OPA/Rego PRs, OTel/OpenInference, VDD PDF
+│   ├── tests/                     # 200+ deterministic offline parameterized pytest cases (zero mocks)
+│   ├── Dockerfile                 # Hardened non-root Python 3.12 production container
+│   ├── pytest.ini
+│   └── requirements.txt
+├── frontend/                      # Next.js 16 + TypeScript + Tailwind + Recharts Apex Lab UI (Vercel-ready)
+├── .github/workflows/ci.yml       # CI pipeline: backend pytest + frontend lint & Next.js build
+├── LIMITATIONS.md                 # Scientific disclosure of conformal exchangeability & online recalibration
+├── render.yaml                    # 1-click Render Blueprint deployment for backend
+└── railway.json                   # 1-click Railway deployment for backend
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Quick Start (Local)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Backend (FastAPI + Deterministic Pytest Suite)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd backend
+python -m venv .venv
+# Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+pytest -v
+uvicorn app.main:app --reload --port 8000
+```
 
-## Learn More
+### Frontend (Next.js 16 Apex Lab)
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cd frontend
+npm ci
+npm run lint
+npm run build
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Set `NEXT_PUBLIC_API_URL` (default: `http://localhost:8000`) when pointing the frontend to a deployed backend.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 1-Click Deployment
 
-## Deploy on Vercel
+- **Backend (Render)**: Connect repository using [`render.yaml`](render.yaml) (uses `backend/Dockerfile` with `/health` check).
+- **Backend (Railway)**: Connect repository using [`railway.json`](railway.json) (uses `backend/Dockerfile` with `/health` check).
+- **Frontend (Vercel)**: Import repository with **Root Directory** set to `frontend` and set `NEXT_PUBLIC_API_URL` to your deployed backend URL.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scientific Limitations
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [`LIMITATIONS.md`](LIMITATIONS.md) for a formal discussion of conformal prediction's exchangeability assumption under extreme distribution shift and how online recalibration (ACI + exponentially weighted sliding-window quantiles) mitigates coverage degradation.
