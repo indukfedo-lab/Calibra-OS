@@ -2,6 +2,12 @@
 
 CALIBRA OS is a production monorepo implementing **Pipeline-Aware Conformal Risk Control (PASC)**, **UCCI Isotonic Calibration (PAVA)**, **Exact `Decimal` Context-Cliff Guard** (Haiku 5.5 100K 5x/5.5x cliff & GPT-5.6 272K 2x cliff), **OWASP ASI01–ASI10 Runtime Quarantine**, **Deterministic Verification Gates**, **Dual-Loop Continual Distillation (ACE + Adaption Labs + Held-Out Regression Gate)**, and **SHA-256 Hash-Chained Audit & GitOps OPA/Rego Governance**.
 
+## Live Deployment
+
+- **Live Control Plane (Vercel):** https://calibra-os-lovat.vercel.app
+- **Live Backend Health Check (Render):** https://calibra-os.onrender.com/health
+  _(Note: Hosted on Render Free Tier — if waking from idle, the first request may take ~30–50 seconds.)_
+
 ## Monorepo Structure
 
 ```text
@@ -61,3 +67,15 @@ Set `NEXT_PUBLIC_API_URL` (default: `http://localhost:8000`) when pointing the f
 ## Scientific Limitations
 
 See [`LIMITATIONS.md`](LIMITATIONS.md) for a formal discussion of conformal prediction's exchangeability assumption under extreme distribution shift and how online recalibration (ACI + exponentially weighted sliding-window quantiles) mitigates coverage degradation.
+
+## Third-Party Components & Disclosure
+
+All core orchestration logic, conformal calibration routines (`conformal.py`), exact `Decimal` pricing & context-cliff guards (`pricing.py`), OWASP ASI runtime screening (`cache_router.py`), deterministic verification gates (`verifiers.py`), dual-loop distillation logic (`dual_loop.py`), audit ledger chaining (`governance.py`), and enterprise UI components were built during the December 2026 hackathon submission window.
+
+This project integrates and credits the following third-party open-source libraries, cloud platforms, APIs, and pre-trained models:
+
+- **Frontend:** Next.js 16, React, TypeScript, Tailwind CSS, Recharts, Lucide React (deployed on Vercel).
+- **Backend:** FastAPI, Uvicorn, Pydantic, SQLAlchemy, `psycopg`, `pytest` (deployed on Render).
+- **Live Inference & Pre-Trained Models:** Groq LPU API serving `openai/gpt-oss-20b` (primary worker) and `openai/gpt-oss-120b` (high-risk escalation).
+- **Database:** Supabase PostgreSQL for persistent ERP invoice records and hash-chained SHA-256 audit receipts.
+- **Standards & Governance Formats:** OWASP Agentic Security (ASI01–ASI10) taxonomy, OpenTelemetry (OTLP), Open Policy Agent (OPA/Rego), and Adaption Labs JSONL dataset schema.
