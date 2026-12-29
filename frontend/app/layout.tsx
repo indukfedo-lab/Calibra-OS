@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CALIBRA OS — Conformal Proportional-Compute & AI-EBIT Control Plane",
+  title: "CALIBRA OS — Enterprise AI Control Plane",
   description:
-    "Pipeline-Aware Conformal Risk Control (PASC), UCCI Isotonic Calibration, Context-Cliff Guard, OWASP ASI01–ASI10 Security, and Dual-Loop Continual Distillation.",
+    "Risk-calibrated AI routing, deterministic verification, runtime security guardrails, and cryptographic audit governance.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased dark">
-      <body className="min-h-full flex flex-col bg-slate-950 text-slate-100">{children}</body>
+      <body className="min-h-full flex flex-col bg-[#0b0d11] text-zinc-100 selection:bg-blue-500/30 selection:text-zinc-100">
+        {children}
+      </body>
     </html>
   );
 }
